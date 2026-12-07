@@ -273,3 +273,36 @@ body,p,li,td,th,dd,dt,h1,h2,h3,a,span{word-break:keep-all;overflow-wrap:anywhere
 /* 2026-12-07 390px: 긴 요금제 이름 select가 화면을 넘지 않게 */
 .row select,.row input{max-width:100%;min-width:0}
 .row{min-width:0}
+
+/* 2026-12-07 아이패드(744~1366px) 넘침 수정: 요약 카드·요금제 비교표·칸 안 글자 */
+.kpi>*,.kpi-grid>*,.cards>*,.svc-cards>*,.nc-grid>*,.hero-grid>*,.layout>*{min-width:0}
+.kpi-s .v,.kpi-s .v-sm{white-space:normal}
+.kpi-s .v,.kpi-s p,.kpi-main p,.svc>*,.card>*,.receipt dd,.receipt dt{overflow-wrap:anywhere;word-break:keep-all}
+.receipt dl div>dt{flex:1 1 0;min-width:0}
+.receipt dd{text-align:right;flex:0 0 auto}
+/* 요약 카드: 칸이 좁아지는 1280px 미만에서는 위·아래로 쌓는다 */
+@media(min-width:640px) and (max-width:1279.98px){
+  .kpi{grid-template-columns:minmax(0,1fr)}
+  .kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .kpi-main{padding:20px 24px}
+}
+@media(min-width:1280px){.kpi{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+/* 요금제 스펙 비교표: 열이 많아 가로로 잘리는 표는 요금제별 카드로 보여 준다 */
+@media(min-width:640px){
+  .spec-cards{display:none}
+}
+@media(min-width:640px) and (max-width:1279.98px){
+  .tw-spec{display:none}
+  .spec-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  .spec-cards .sc{margin:0;min-width:0}
+}
+@media(min-width:1280px){
+  .tw-spec:has(thead th:nth-child(5)){display:none}
+  .tw-spec:has(thead th:nth-child(5))+.spec-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  .tw-spec:has(thead th:nth-child(5))+.spec-cards .sc{margin:0;min-width:0}
+}
+/* 계산기 인원 표(3열): 좁은 폰 폭에서 가로로 잘리지 않게 */
+@media(max-width:430px){#tbl th,#tbl td{padding:10px 8px}#tbl table{font-size:.875rem}#tbl thead th{font-size:.8125rem;white-space:normal}}
+/* 해외 요금 표: 태블릿 폭에서는 칸을 줄여 한 화면에 */
+@media(min-width:640px) and (max-width:1279.98px){.tw-intl th,.tw-intl td{padding-left:6px;padding-right:6px;font-size:.875rem}.tw-intl th:first-child,.tw-intl td:first-child{padding-left:10px}.tw-intl th[scope=row]{min-width:0}}
+@media(min-width:640px) and (max-width:800px){.tw-intl th,.tw-intl td{padding-left:4px;padding-right:4px;font-size:.8125rem}.tw-intl th:first-child,.tw-intl td:first-child{padding-left:8px}}
