@@ -261,3 +261,15 @@ body,p,li,td,th,dd,dt,h1,h2,h3,a,span{word-break:keep-all;overflow-wrap:anywhere
 .p,.big,td.num,.kpi-s .v-sm,.result .blocked strong{white-space:normal}
 .p .nw,.big .nw,td.num .nw{white-space:nowrap}
 .svc .big .bill{display:block;margin-top:2px}
+
+/* 2026-12-07 다음 이동 카드(모든 페이지 본문 끝). 390px에서 1열, 넘침 없음 */
+.next-cards{margin-top:2.4em}
+.nc-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:640px){.nc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.next-card{display:flex;flex-direction:column;gap:4px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:14px 16px;text-decoration:none;color:var(--fg)}
+.next-card:hover{border-color:var(--acc)}
+.next-card strong{font-size:var(--fs-m);line-height:1.45}
+.next-card span{font-size:var(--fs-s);color:var(--mut)}
+/* 2026-12-07 390px: 긴 요금제 이름 select가 화면을 넘지 않게 */
+.row select,.row input{max-width:100%;min-width:0}
+.row{min-width:0}
